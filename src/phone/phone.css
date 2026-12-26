@@ -1,0 +1,116 @@
+[hidden] {
+  display: none !important;
+}
+.header-inner,
+.main-container {
+  max-width: 1260px;
+}
+.main-container {
+  margin-top: 0;
+  grid-template-columns: 1fr 320px;
+}
+.game-area,
+.stats-sidebar {
+  gap: 1rem;
+}
+.run,
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.run {
+  padding-block: 0.85rem;
+  color: var(--muted);
+  font: 0.85rem var(--font-mono);
+  text-transform: uppercase;
+}
+.run strong {
+  color: var(--text);
+  font-size: 1.25rem;
+}
+#currentScore,
+#winModal h2 {
+  color: var(--lime);
+}
+.game-canvas-container {
+  padding: 1rem;
+}
+#mazeCanvas {
+  width: min(100%, max(300px, 135vh - 306px));
+}
+.control-btn {
+  font: bold 1.5rem system-ui;
+  min-width: 44px;
+  height: 46px;
+}
+.controls button {
+  flex: auto;
+}
+.controls .action-btn:disabled {
+  opacity: 0.6;
+}
+aside p {
+  color: #b8c3bd;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+aside button {
+  width: 100%;
+  margin-top: 1rem;
+}
+#pairing {
+  border-color: var(--line-lime);
+}
+#seat {
+  font: bold 1rem var(--font-mono);
+  color: var(--coral);
+}
+#status {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 1.12rem;
+  margin: 0.5rem 0;
+}
+#qr {
+  width: 100%;
+  padding: 1rem;
+  border-radius: var(--r-btn);
+  background: white;
+  margin-bottom: 0.5rem;
+}
+#code {
+  display: block;
+  color: var(--lime);
+  font: bold 1.5rem var(--font-mono);
+  letter-spacing: 0.2em;
+}
+#winModal {
+  position: static;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+#winModal.show + #options,
+.stats-sidebar:has(#invite:not([hidden])) #options {
+  display: none;
+}
+@media (max-width: 920px) {
+  .main-container {
+    grid-template-columns: 1fr;
+  }
+  .game-area {
+    order: 1;
+  }
+  .stats-sidebar {
+    display: contents;
+  }
+  #options,
+  aside > p {
+    order: 2;
+  }
+  #qr {
+    max-width: 260px;
+  }
+}
