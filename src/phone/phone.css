@@ -87,6 +87,10 @@ aside button {
   font: bold 1.5rem var(--font-mono);
   letter-spacing: 0.2em;
 }
+.hint-modal-box {
+  max-height: 95%;
+  overflow-y: auto;
+}
 #winModal {
   position: static;
   flex-direction: column;

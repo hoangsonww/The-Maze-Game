@@ -73,6 +73,15 @@ describe('Local maze phone controls', () => {
     expect(room.view).toHaveBeenCalledTimes(2);
   });
 
+  test('disconnect rejects a confirmation queued while the hint was open', async () => {
+    document.getElementById('hintModal').classList.add('show');
+    await Promise.resolve();
+    const queued = event;
+    detach();
+    queued({ playerId: seat.id, event: 'maze', payload: { action: 'hintConfirm', revision: 2 } });
+    expect(clicked).not.toHaveBeenCalled();
+  });
+
   test('a reserved seat receives fresh controls on return and ignores delayed taps', () => {
     players.get(seat.id).connected = false;
     players.set('other', { ...seat, id: 'other' });

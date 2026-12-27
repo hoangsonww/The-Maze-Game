@@ -221,16 +221,18 @@ the scripts load (or in the console).
 
 To play on a big screen with one phone as P1, build a separate static site.
 Run these commands from the game checkout with Git, Node, npm and Python 3.
-Neither checkout needs an npm install for this build.
+Neither checkout needs an npm install for this build. A successful build
+replaces `build/phone` entirely. Keep other files outside that directory.
 
 ```bash
-git clone --depth 1 --branch v0.40.2 https://github.com/controller-plus/sdk.git ../controller-plus-sdk
+git clone --depth 1 --branch v0.41.0 https://github.com/controller-plus/sdk.git ../controller-plus-sdk
 npm run build:phone -- ../controller-plus-sdk
 python3 -m http.server 4173 --bind 127.0.0.1 --directory build/phone
 ```
 
 Open <http://127.0.0.1:4173/> on the computer. Choose difficulty before Play.
-Use **Connect phone** to show the QR. Scan it with the phone camera, choose
+Use **Connect phone** to show the QR. **Cancel pairing** stops setup, even
+while waiting for the connection. Scan the QR with the phone camera, choose
 **Join in your browser**, then **Skip**. No account or app is needed. If a code
 appears, you can also use **Enter code** on Controller+. Keep invitations private.
 
@@ -239,9 +241,10 @@ before spending points. **Pause** offers Resume and New maze. After a win,
 tap **Play again**, then **Play**. The keyboard, swipe and screen buttons
 still work. If the phone drops, return in the same tab within five minutes.
 The clock keeps running unless paused. **Disconnect** on the computer ends
-pairing without resetting the maze.
+pairing without resetting the maze. In the hint dialog, **Disconnect** also
+dismisses the question without spending a hint.
 
-- The build reads Controller+ SDK v0.40.2 at `ae799eefe9eb24729b8b618383e7f55287abbe8f`.
+- The build reads Controller+ SDK v0.41.0 at `aa98e0969feb7233ed4de19da284c544532e240b`.
   Keep `sdk/LICENSE.md` (All Blue LLC, SDK Integration License 0.1) and the game
   MIT license with the output. Connect and Retry load the SDK locally through
   `sdk/src/relay-host.mjs` and `sdk/src/surface.mjs`.

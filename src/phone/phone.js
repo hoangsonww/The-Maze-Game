@@ -15,13 +15,26 @@ class LocalMaze extends MazeGame {
   checkAchievements() {}
 
   openHintModal(remaining) {
+    this.hintFocus = document.activeElement;
     super.openHintModal(remaining);
+    // Keep the same local stop button reachable while the rest of the page is inert.
+    byId('hintCancel').after(byId('stop'));
     document.querySelector('main').inert = true;
     byId('hintCancel').focus();
   }
   closeHintModal() {
     super.closeHintModal();
-    document.querySelector('main').inert = false;
+    const main = document.querySelector('main');
+    main.inert = false;
+    const target = this.hintFocus;
+    if (!target) return;
+    this.hintFocus = null;
+    byId('pairing').append(byId('stop'));
+    // Confirmation may disable Hint, and disconnect hides the stop button.
+    queueMicrotask(() => {
+      target.focus();
+      if (!main.contains(document.activeElement)) byId('pauseGame').focus();
+    });
   }
 }
 
@@ -40,7 +53,7 @@ function show(message, invite = false) {
   byId('connect').hidden = active;
   byId('privacy').hidden = active;
   byId('stop').hidden = !active;
-  byId('stop').textContent = room && !invite ? 'Disconnect' : 'Cancel';
+  byId('stop').textContent = room && !invite ? 'Disconnect' : 'Cancel pairing';
   byId('qr').hidden = !invite || !room.qrSVG;
   if (invite && room.qrSVG) {
     byId('qr').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(room.qrSVG);
@@ -59,6 +72,7 @@ function stop(message) {
   room = null;
   byId('connect').textContent = message ? 'Retry' : 'Connect phone';
   show(message || 'Play with your phone');
+  game.closeHintModal();
   old?.close();
 }
 
@@ -77,12 +91,8 @@ async function connect() {
       relay: 'https://controller.plus',
       localControllers: false,
       peer: false,
-      fetchImpl: (url, options) =>
-        fetch(url, {
-          ...options,
-          redirect: 'error',
-          signal: AbortSignal.any([options.signal, attempt.signal]),
-        }),
+      signal: attempt.signal,
+      fetchImpl: (url, options) => fetch(url, { ...options, redirect: 'error' }),
     });
     if (attempt.signal.aborted) return opened.close();
     room = opened;

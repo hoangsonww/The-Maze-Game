@@ -96,6 +96,7 @@ function controlMaze(room, sdk, game, show) {
     observer.observe(document.getElementById(id), { attributeFilter: ['class', 'disabled'] });
   }
   return () => {
+    seat = null;
     observer.disconnect();
     players.close();
     off();
