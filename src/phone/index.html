@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://controller.plus wss://controller.plus; img-src 'self' data:; object-src 'none'; base-uri 'none'"
+    />
+    <title>The Maze Game | Local play</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="phone.css" />
+  </head>
+  <body>
+    <header class="header-inner">
+      <h1 class="brand-name">The <em>Maze</em> Game</h1>
+      <span class="brand-tag">Local play · Solo</span>
+    </header>
+    <main class="main-container">
+      <section class="game-area" aria-label="Maze">
+        <div class="panel run">
+          <div>Time <strong id="timer">00:00</strong></div>
+          <div>Score <strong id="currentScore">0</strong></div>
+          <div>Moves <strong id="moves">0</strong></div>
+          <div>Hints <strong id="hints"></strong></div>
+        </div>
+        <div class="game-canvas-container">
+          <canvas id="mazeCanvas" aria-label="Maze. Move from the top left to the bottom right."></canvas>
+          <div id="startOverlay" class="start-overlay">
+            <button id="startBtn" class="start-btn">Play</button>
+            <span class="start-hint">Reach the bottom right corner</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="control-btn" id="moveLeft" aria-label="Left">←</button>
+          <button class="control-btn" id="moveUp" aria-label="Up">↑</button>
+          <button class="control-btn" id="moveDown" aria-label="Down">↓</button>
+          <button class="control-btn" id="moveRight" aria-label="Right">→</button>
+          <button class="action-btn pause-btn" id="pauseGame" title="Pause (P)">
+            <span class="btn-label">Pause</span>
+          </button>
+          <button class="action-btn hint-btn" id="useHint" title="Hint (H)">Hint</button>
+          <button class="action-btn regen-btn" id="regenerateMaze" title="New maze (R)">New maze</button>
+        </div>
+      </section>
+      <aside class="stats-sidebar">
+        <section class="panel" id="pairing" aria-labelledby="seat">
+          <h2 id="seat">P1 · Phone</h2>
+          <p id="status" role="status">Play with your phone</p>
+          <div id="invite" hidden>
+            <img id="qr" alt="Scan with your phone camera to join as P1" />
+            <p>Choose <b>Join in your browser</b>, then <b>Skip</b>.</p>
+            <p id="codeLine">Or use <b>Enter code</b> on Controller+ <strong id="code"></strong></p>
+          </div>
+          <p id="privacy">
+            When you connect, <b>controller.plus</b> relays your controls and taps. Its phone site counts usage. Your
+            maze and score stay here.
+          </p>
+          <button id="connect" class="action-btn">Connect phone</button>
+          <button id="stop" class="ghost-btn" hidden>Cancel</button>
+        </section>
+        <section id="winModal" class="modal-overlay panel" role="status">
+          <h2>Maze cleared!</h2>
+          <p><b id="winScore"></b> points · <b id="winTime"></b></p>
+          <button id="playAgain">Play again</button>
+        </section>
+        <section class="panel" id="options">
+          <div class="setting-item">
+            <label for="difficultySelect">Difficulty</label>
+            <div class="select-wrap">
+              <select id="difficultySelect" class="setting-control">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+                <option value="expert">Expert</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-item">
+            <label for="themeSelect">Theme</label>
+            <div class="select-wrap">
+              <select id="themeSelect" class="setting-control"></select>
+            </div>
+          </div>
+          <div class="setting-item setting-inline">
+            <label for="soundToggle">Sound</label>
+            <label class="switch">
+              <input type="checkbox" id="soundToggle" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </section>
+        <p>Arrow keys, swipe or tap to move.<br />P to pause · H for hint · R for new maze</p>
+      </aside>
+    </main>
+    <div id="hintModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="hintTitle">
+      <div class="modal-box hint-modal-box">
+        <h2 id="hintTitle">Use a hint?</h2>
+        <p id="hintModalText" class="modal-sub hint-modal-text"></p>
+        <div class="hint-actions">
+          <button id="hintConfirm" class="auth-submit">Use hint</button>
+          <button id="hintCancel" class="ghost-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <script src="game.js"></script>
+    <script src="controls.js"></script>
+    <script src="phone.js"></script>
+  </body>
+</html>

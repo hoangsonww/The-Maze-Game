@@ -217,6 +217,50 @@ The frontend talks to `https://maze-game-api.vercel.app` by default. To point it
 at a local backend, set `window.MAZE_API_BASE = 'http://localhost:3000'` before
 the scripts load (or in the console).
 
+### Optional phone controls (local solo game)
+
+To play on a big screen with one phone as P1, build a separate static site.
+Run these commands from the game checkout with Git, Node, npm and Python 3.
+Neither checkout needs an npm install for this build. A successful build
+replaces `build/phone` entirely. Keep other files outside that directory.
+
+```bash
+git clone --depth 1 --branch v0.41.0 https://github.com/controller-plus/sdk.git ../controller-plus-sdk
+npm run build:phone -- ../controller-plus-sdk
+python3 -m http.server 4173 --bind 127.0.0.1 --directory build/phone
+```
+
+Open <http://127.0.0.1:4173/> on the computer. Choose difficulty before Play.
+Use **Connect phone** to show the QR. **Cancel pairing** stops setup, even
+while waiting for the connection. Scan the QR with the phone camera, choose
+**Join in your browser**, then **Skip**. No account or app is needed. If a code
+appears, you can also use **Enter code** on Controller+. Keep invitations private.
+
+Tap **Play** on the phone. Each D-pad tap attempts one step. **Hint** asks
+before spending points. **Pause** offers Resume and New maze. After a win,
+tap **Play again**, then **Play**. The keyboard, swipe and screen buttons
+still work. If the phone drops, return in the same tab within five minutes.
+The clock keeps running unless paused. **Disconnect** on the computer ends
+pairing without resetting the maze. In the hint dialog, **Disconnect** also
+dismisses the question without spending a hint.
+
+- The build reads Controller+ SDK v0.41.0 at `aa98e0969feb7233ed4de19da284c544532e240b`.
+  Keep `sdk/LICENSE.md` (All Blue LLC, SDK Integration License 0.1) and the game
+  MIT license with the output. Connect and Retry load the SDK locally through
+  `sdk/src/relay-host.mjs` and `sdk/src/surface.mjs`.
+- Pairing needs internet. The browser posts the game ID, title and one-seat
+  limit to `https://controller.plus/relay/api/rooms`, then uses the Controller+
+  WebSocket at `wss://controller.plus/relay/ws`. No relay discovery or peer link.
+  The relay handles the invitation, connection metadata, button layouts and
+  taps. It can see and deliver inputs. The host checks the seat and available
+  buttons. Maze, score and progress stay in memory. No Maze Game API, account or leaderboard.
+- Scanning loads Controller+'s current phone site, which is separate from the
+  pinned host SDK. It handles controller preferences and reconnection, and
+  [counts usage](https://controller.plus/privacy) with a browser ID unless
+  Global Privacy Control or Do Not Track is enabled.
+- To disable, use the original site or `npm run build:frontend`. Serve the
+  phone build on its own origin, outside the regular service worker's scope.
+
 ---
 
 ## 📦 Installation
